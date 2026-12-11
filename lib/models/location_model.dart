@@ -7,6 +7,7 @@ class LocationModel {
   final String description;
   final double latitude;
   final double longitude;
+  final String category;
 
   LocationModel({
     required this.id,
@@ -14,9 +15,11 @@ class LocationModel {
     required this.description,
     required this.latitude,
     required this.longitude,
+    this.category = 'Umum',
   });
 
   factory LocationModel.fromJson(Map<String, dynamic> json) {
+    final rawCategory = json['category']?.toString().trim();
     return LocationModel(
       id: json['id'].toString(),
       name: json['name'] ?? 'Warung Tanpa Nama',
@@ -24,6 +27,9 @@ class LocationModel {
       // Parsing aman: String/angka -> double
       latitude: double.tryParse(json['latitude'].toString()) ?? 0.0,
       longitude: double.tryParse(json['longitude'].toString()) ?? 0.0,
+      category: (rawCategory == null || rawCategory.isEmpty)
+          ? 'Umum'
+          : rawCategory,
     );
   }
 
@@ -33,6 +39,7 @@ class LocationModel {
       'description': description,
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
+      'category': category,
     };
   }
 }

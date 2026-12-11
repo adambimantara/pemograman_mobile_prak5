@@ -21,9 +21,23 @@ void main() {
     expect(loc.description, '');
     expect(loc.latitude, 0.0);
     expect(loc.longitude, 0.0);
+    expect(loc.category, 'Umum');
   });
 
-  test('toJson mengirim koordinat sebagai String', () {
+  test('fromJson membaca category jika tersedia', () {
+    final loc = LocationModel.fromJson({
+      'id': '4',
+      'name': 'Kopi Senja',
+      'description': 'Es kopi susu',
+      'latitude': -7.833,
+      'longitude': 110.383,
+      'category': 'Kafe & Minuman',
+    });
+
+    expect(loc.category, 'Kafe & Minuman');
+  });
+
+  test('toJson mengirim koordinat sebagai String beserta category', () {
     final json = LocationModel(
       id: '',
       name: 'Bakso',
@@ -37,6 +51,7 @@ void main() {
       'description': 'Rp 15.000',
       'latitude': '-7.1',
       'longitude': '112.2',
+      'category': 'Umum',
     });
   });
 }
